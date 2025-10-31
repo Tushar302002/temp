@@ -1,5 +1,5 @@
 // import { useEffect, useRef } from "react"
-import { useEffect, useRef } from "react"
+import { useContext, useEffect, useRef } from "react"
 import { useThree, useFrame } from "@react-three/fiber"
 import * as THREE from "three"
 
@@ -12,11 +12,13 @@ import { SMAAPass } from "three/examples/jsm/postprocessing/SMAAPass.js"
 import { SSAARenderPass } from "three/examples/jsm/postprocessing/SSAARenderPass.js"
 import { TAARenderPass } from "three/examples/jsm/postprocessing/TAARenderPass.js"
 import { GammaCorrectionShader } from "three/examples/jsm/shaders/GammaCorrectionShader.js"
+import { appContext } from "../../../contexts/appContext"
 
 
-export default function UI_AntiAliasing({ mode = "None" }) {
+export default function UI_AntiAliasing() {
     const { gl, scene, camera, size } = useThree()
     const composer = useRef()
+    const { aaMode }=useContext(appContext)
 
     useEffect(() => {
         if (!gl || !scene || !camera) return
@@ -29,8 +31,8 @@ export default function UI_AntiAliasing({ mode = "None" }) {
         const renderPass = new RenderPass(scene, camera)
         composerInstance.addPass(renderPass)
 
-        // Choose AA mode
-        switch (mode) {
+        // Choose AA aaMode
+        switch (aaMode) {
             case "FXAA": {
                 const fxaaPass = new ShaderPass(FXAAShader)
                 const pixelRatio = gl.getPixelRatio()
@@ -90,7 +92,7 @@ export default function UI_AntiAliasing({ mode = "None" }) {
             composer.current = null
             renderTarget?.dispose()
         }
-    }, [mode, gl, scene, camera, size])
+    }, [aaMode, gl, scene, camera, size])
 
     // Handle resize
     useEffect(() => {
@@ -109,7 +111,7 @@ export default function UI_AntiAliasing({ mode = "None" }) {
 
     // Render each frame
     useFrame(() => {
-        if (mode === "None") gl.render(scene, camera)
+        if (aaMode === "None") gl.render(scene, camera)
         else composer.current?.render()
     }, 1)
 
