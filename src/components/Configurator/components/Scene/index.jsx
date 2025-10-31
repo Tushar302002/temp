@@ -7,6 +7,7 @@ import { Model } from './features/Model'
 // import UI_AntiAliasing from './features/UI_AntiAliasing'
 // import Zoom_AntiAliasing from './features/Zoom_AntiAliasing'
 import CameraMove_AntiAliasing from './features/CameraMove_AntiAliasing'
+import MeshFocusInfo from "./features/MeshFocusInfo"
 
 export default function Scene() {
   const modelRef = useRef()
@@ -38,6 +39,11 @@ export default function Scene() {
       {/* <UI_AntiAliasing /> */}
       {/* <Zoom_AntiAliasing modelRef={modelRef}/> */}
       <CameraMove_AntiAliasing modelRef={modelRef} controlsRef={controlsRef} />
+      <MeshFocusInfo
+        modelRef={modelRef}
+        targetMeshes={[ 'left_armrest', 'cushiondecor1','back_cushion2']}
+        delay={200}
+      />
     </Canvas>
   )
 }
